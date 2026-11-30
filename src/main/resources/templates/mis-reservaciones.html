@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis reservaciones | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Panel principal</a>
+        <a th:href="@{/paquetes}">Ver catálogo</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">MIS EXPERIENCIAS</span>
+
+    <h1>Mis reservaciones</h1>
+
+    <p class="subtitle">
+        Consulta tus experiencias y folios de reservación.
+    </p>
+
+    <div class="alert success" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+<div class="alert error" th:if="${error}" th:text="${error}"></div>
+<div class="card" th:if="${#lists.isEmpty(reservaciones)}">
+
+        <h2>Todavía no tienes reservaciones</h2>
+
+        <p>Explora nuestro catálogo y elige tu próxima experiencia.</p>
+
+        <a class="btn" th:href="@{/paquetes}">
+            Ver paquetes
+        </a>
+
+    </div>
+
+    <section class="grid">
+
+        <article class="card"
+                 th:each="r : ${reservaciones}">
+
+            <span class="eyebrow">RESERVACIÓN</span>
+
+            <h2 th:text="${r.paquete.nombre}"></h2>
+
+            <span th:class="${r.estado.name() == 'CANCELADA' ? 'state-inactive' : 'state-active'}"
+                  th:text="${r.estado}">
+            </span>
+
+            <p>Folio:</p>
+
+            <strong style="overflow-wrap:anywhere;"
+                    th:text="${r.folio}">
+            </strong>
+
+            <hr style="border:0;border-top:1px solid #30343d;margin:20px 0;">
+
+            <p>
+                Fecha:
+                <strong th:text="${r.horario.fecha}"></strong>
+            </p>
+
+            <p>
+                Hora:
+                <strong th:text="${r.horario.horaInicio}"></strong>
+            </p>
+
+            <p>
+                Sala:
+                <strong th:text="${r.horario.sala.nombre}"></strong>
+            </p>
+
+            <p>
+                Participantes:
+                <strong th:text="${r.participantes}"></strong>
+            </p>
+
+            <p>
+                Total:
+            </p>
+
+            <h2 class="accent">
+                $<span th:text="${r.total}"></span> MXN
+            </h2>
+
+        
+<form th:if="${r.estado.name() == 'CONFIRMADA'}"
+      th:action="@{/cliente/reservaciones/cancelar}"
+      method="post"
+      onsubmit="return confirm('Deseas cancelar esta reservacion?');">
+
+    <input type="hidden"
+           name="folio"
+           th:value="${r.folio}">
+
+    <button class="btn full"
+            style="background:#b91c1c;color:white;"
+            type="submit">
+        Cancelar reservación
+    </button>
+
+</form>
+
+<a class="btn btn-outline full"
+   th:if="${r.estado.name() == 'CONFIRMADA'}"
+   th:href="@{/cliente/reservaciones/reprogramar/{folio}(folio=${r.folio})}">
+    Reprogramar reservación
+</a>
+</article>
+
+    </section>
+
+</main>
+
+<footer>RompEstrés 2026 | Historial de reservaciones</footer>
+
+</body>
+</html>

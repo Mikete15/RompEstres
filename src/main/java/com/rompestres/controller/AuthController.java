@@ -64,6 +64,7 @@ public class AuthController {
 
         model.addAttribute("usuario", principal.getName());
         model.addAttribute("esAdmin", request.isUserInRole("ADMINISTRADOR"));
+        model.addAttribute("esCliente", request.isUserInRole("CLIENTE"));
 
         return "dashboard";
     }

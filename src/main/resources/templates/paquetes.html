@@ -62,10 +62,11 @@
                 <strong th:text="${paquete.cantidadObjetos}"></strong>
             </p>
 
-            <button class="btn full" disabled
-                    style="opacity:.6;cursor:not-allowed;">
-                Próximamente: Reservar
-            </button>
+            <a class="btn full"
+   th:if="${esCliente}"
+   th:href="@{/cliente/reservar/{id}(id=${paquete.id})}">
+    Reservar experiencia
+</a>
 
         </article>
 

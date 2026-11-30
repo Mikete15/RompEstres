@@ -38,6 +38,10 @@
         <a class="btn" th:href="@{/admin/paquetes}">
             Administrar paquetes
         </a>
+<a class="btn" th:href="@{/admin/agenda}">
+    Administrar salas y horarios
+</a>
+
     </article>
 </section>
 <section class="grid">
@@ -51,6 +55,7 @@
         <article class="card">
             <h2>Reservaciones</h2>
             <p>Consulta y administra tus sesiones.</p>
+        <a class="btn" th:if="${esCliente}" th:href="@{/cliente/reservaciones}">Mis reservaciones</a>
             <span class="status">Módulo en desarrollo</span>
         </article>
 
