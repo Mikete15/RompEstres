@@ -15,13 +15,14 @@ public class PaqueteController {
     }
 
     @GetMapping("/paquetes")
-    public String listarPaquetes(Model model) {
+    public String listarPaquetes(Model model, jakarta.servlet.http.HttpServletRequest request) {
 
         model.addAttribute(
             "paquetes",
             paqueteService.listarActivos()
         );
 
+        model.addAttribute("esCliente", request.isUserInRole("CLIENTE"));
         return "paquetes";
     }
 }

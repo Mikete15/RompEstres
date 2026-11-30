@@ -287,3 +287,29 @@ textarea:focus {
     border-radius: 20px;
     font-size: 12px;
 }
+/* Administracion de agenda */
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #111317;
+    color: white;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+select:focus {
+    outline: 2px solid var(--naranja);
+}
+
+input[type="date"],
+input[type="time"] {
+    color-scheme: dark;
+}
+
+.data-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
