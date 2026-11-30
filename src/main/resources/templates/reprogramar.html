@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reprogramar | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+    <a th:href="@{/cliente/reservaciones}">
+        Mis reservaciones
+    </a>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">MIS EXPERIENCIAS</span>
+    <h1>Reprogramar reservación</h1>
+
+    <section class="card">
+
+        <h2 th:text="${reserva.paquete.nombre}"></h2>
+
+        <p>
+            Folio:
+            <strong th:text="${reserva.folio}"></strong>
+        </p>
+
+        <p>
+            Fecha actual:
+            <strong th:text="${reserva.horario.fecha}"></strong>
+        </p>
+
+        <p>
+            Hora actual:
+            <strong th:text="${reserva.horario.horaInicio}"></strong>
+        </p>
+
+        <p>
+            Participantes:
+            <strong th:text="${reserva.participantes}"></strong>
+        </p>
+
+        <h2 class="accent">
+            $<span th:text="${reserva.total}"></span> MXN
+        </h2>
+
+        <div class="alert success">
+            Tu folio y precio original se conservarán.
+        </div>
+
+    </section>
+
+    <h2 style="margin-top:35px;">
+        Selecciona un nuevo horario
+    </h2>
+
+    <div class="alert error"
+         th:if="${#lists.isEmpty(horarios)}">
+        No hay horarios disponibles.
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Sala</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="h : ${horarios}">
+
+                    <td th:text="${h.fecha}"></td>
+                    <td th:text="${h.sala.nombre}"></td>
+                    <td th:text="${h.horaInicio}"></td>
+                    <td th:text="${h.horaFin}"></td>
+
+                    <td>
+
+                        <form th:action="@{/cliente/reservaciones/reprogramar}"
+                              method="post"
+                              onsubmit="return confirm('Confirmar cambio de horario?');">
+
+                            <input type="hidden"
+                                   name="folio"
+                                   th:value="${reserva.folio}">
+
+                            <input type="hidden"
+                                   name="nuevoHorarioId"
+                                   th:value="${h.id}">
+
+                            <button class="btn btn-small"
+                                    type="submit">
+                                Seleccionar horario
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<footer>RompEstrés 2026 | Reprogramación de experiencias</footer>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservar experiencia | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+    <div class="nav-links">
+        <a th:href="@{/paquetes}">Volver al catálogo</a>
+        <a th:href="@{/dashboard}">Panel principal</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">RESERVACIONES</span>
+    <h1>Elige tu horario</h1>
+
+    <section class="card">
+
+        <h2 th:text="${paquete.nombre}"></h2>
+
+        <p th:text="${paquete.descripcion}"></p>
+
+        <h2 class="accent">
+            $<span th:text="${paquete.precio}"></span> MXN
+        </h2>
+
+        <p>
+            Duración:
+            <strong th:text="${paquete.duracionMinutos}"></strong>
+            minutos
+        </p>
+
+        <form th:action="@{/cliente/reservar/{id}(id=${paquete.id})}"
+              method="get">
+
+            <label for="participantes">Número de participantes</label>
+
+            <input id="participantes"
+                   name="participantes"
+                   type="number"
+                   min="1"
+                   th:max="${paquete.maxParticipantes}"
+                   th:value="${participantes}"
+                   required>
+
+            <button class="btn full" type="submit">
+                Consultar disponibilidad
+            </button>
+
+        </form>
+
+    </section>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <div class="alert error"
+     th:if="${errorReserva}"
+     th:text="${errorReserva}">
+</div>
+<h2 style="margin-top:35px;">Horarios disponibles</h2>
+
+    <div class="alert success" th:if="${!#lists.isEmpty(horarios)}">
+        <strong th:text="${#lists.size(horarios)}"></strong>
+        horarios compatibles con tu experiencia.
+    </div>
+
+    <div class="alert error" th:if="${#lists.isEmpty(horarios)}">
+        No hay horarios disponibles para esta selección.
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Sala</th>
+                    <th>Inicio</th>
+                    <th>Fin del bloque</th>
+                    <th>Capacidad</th>
+                    <th>Estado</th><th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="h : ${horarios}">
+
+                    <td th:text="${h.fecha}"></td>
+                    <td th:text="${h.sala.nombre}"></td>
+                    <td th:text="${h.horaInicio}"></td>
+                    <td th:text="${h.horaFin}"></td>
+                    <td th:text="${h.disponibles}"></td>
+
+                    <td>
+                        <span class="state-active">
+                            Disponible
+                        </span>
+                    </td>
+
+                <td>
+    <form th:action="@{/cliente/reservaciones/confirmar}"
+          method="post">
+
+        <input type="hidden"
+               name="paqueteId"
+               th:value="${paquete.id}">
+
+        <input type="hidden"
+               name="horarioId"
+               th:value="${h.id}">
+
+        <input type="hidden"
+               name="participantes"
+               th:value="${participantes}">
+
+        <button class="btn btn-small" type="submit">
+            Confirmar reserva
+        </button>
+
+    </form>
+</td></tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<footer>RompEstrés 2026 | Agenda de reservaciones</footer>
+
+</body>
+</html>

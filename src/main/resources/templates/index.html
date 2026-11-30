@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RompEstrés | Sala de Desahogo</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<nav>
+    <a class="logo" th:href="@{/}">ROMPESTRÉS</a>
+    <div class="nav-links">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/registro}">Crear cuenta</a>
+        <a class="btn" th:href="@{/login}">Iniciar sesión</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <span class="eyebrow">SALA DE DESAHOGO</span>
+    <h1>ROMPE CON<br><span class="accent">LA RUTINA.</span></h1>
+    <p class="subtitle">
+        Una experiencia recreativa diferente en un entorno controlado.
+        <br>Descubre RompEstrés.
+    </p>
+    <div class="actions">
+        <a class="btn" th:href="@{/login}">Acceder al sistema</a>
+        <a class="btn btn-outline" th:href="@{/registro}">Crear cuenta</a>
+    </div>
+</section>
+
+<section class="container grid">
+    <article class="card">
+        <h2 class="accent">Experiencias</h2>
+        <p>Paquetes recreativos diseñados para romper con la rutina.</p>
+    </article>
+    <article class="card">
+        <h2 class="accent">Seguridad</h2>
+        <p>Sesiones sujetas a supervisión, reglamento y equipo de protección.</p>
+    </article>
+    <article class="card">
+        <h2 class="accent">Reservaciones</h2>
+        <p>Plataforma para organizar horarios, paquetes y sesiones.</p>
+    </article>
+</section>
+
+<footer>RompEstrés 2026 | Prototipo de sistema de reservaciones</footer>
+</body>
+</html>

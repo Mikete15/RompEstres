@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel principal | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="btn btn-outline" type="submit">
+            Cerrar sesión
+        </button>
+    </form>
+</nav>
+
+<main class="container">
+    <span class="eyebrow">PANEL PRINCIPAL</span>
+    <h1>Bienvenido a RompEstrés</h1>
+
+    <p class="subtitle">
+        Sesión iniciada como:
+        <strong th:text="${usuario}"></strong>
+    </p>
+
+    <div class="alert success">
+        Tu sesión se encuentra activa.
+    </div>
+
+    <section th:if="${esAdmin}" style="margin-bottom:25px;">
+    <article class="card">
+        <span class="eyebrow">ADMINISTRACIÓN</span>
+        <h2>Panel administrativo</h2>
+        <p>Gestiona los servicios y operaciones de RompEstrés.</p>
+        <a class="btn" th:href="@{/admin/paquetes}">
+            Administrar paquetes
+        </a>
+<a class="btn" th:href="@{/admin/agenda}">
+    Administrar salas y horarios
+</a>
+
+    </article>
+</section>
+<section class="grid">
+        <article class="card">
+            <h2>Paquetes</h2>
+            <p>Consulta las experiencias disponibles.</p>
+    <a class="btn" th:href="@{/paquetes}">Ver paquetes</a>
+            <span class="status">Módulo en desarrollo</span>
+        </article>
+
+        <article class="card">
+            <h2>Reservaciones</h2>
+            <p>Consulta y administra tus sesiones.</p>
+        <a class="btn" th:if="${esCliente}" th:href="@{/cliente/reservaciones}">Mis reservaciones</a>
+            <span class="status">Módulo en desarrollo</span>
+        </article>
+
+        <article class="card">
+            <h2>Horarios</h2>
+            <p>Consulta la disponibilidad de las salas.</p>
+            <span class="status">Módulo en desarrollo</span>
+        </article>
+
+        <article class="card">
+            <h2>Mi cuenta</h2>
+            <p>Información y configuración de tu perfil.</p>
+            <span class="status">Módulo en desarrollo</span>
+        </article>
+    </section>
+</main>
+
+<footer>RompEstrés 2026 | Prototipo académico</footer>
+</body>
+</html>

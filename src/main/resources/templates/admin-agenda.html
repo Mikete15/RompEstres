@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrar agenda | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Panel principal</a>
+        <a th:href="@{/admin/paquetes}">Administrar paquetes</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">ADMINISTRACIÓN</span>
+    <h1>Gestión de salas y horarios</h1>
+
+    <p class="subtitle">
+        Configura las instalaciones y disponibilidad de RompEstrés.
+    </p>
+
+    <div class="alert success"
+         th:if="${mensaje}"
+         th:text="${mensaje}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <section class="grid">
+
+        <article class="card">
+            <h3>Salas registradas</h3>
+            <h1 class="accent" th:text="${#lists.size(salas)}"></h1>
+        </article>
+
+        <article class="card">
+            <h3>Horarios registrados</h3>
+            <h1 class="accent" th:text="${#lists.size(horarios)}"></h1>
+        </article>
+
+    </section>
+
+    <h2 style="margin-top:40px;">Administración de salas</h2>
+
+    <section class="grid">
+
+        <article class="card" th:each="s : ${salas}">
+
+            <span class="eyebrow">SALA</span>
+
+            <h2 th:text="${s.nombre}"></h2>
+
+            <span th:class="${s.activa ? 'state-active' : 'state-inactive'}"
+                  th:text="${s.activa ? 'Activa' : 'Inactiva'}">
+            </span>
+
+            <form th:action="@{/admin/agenda/salas/guardar}"
+                  method="post">
+
+                <input type="hidden"
+                       name="id"
+                       th:value="${s.id}">
+
+                <label th:for="${'nombre-' + s.id}">Nombre</label>
+                <input th:id="${'nombre-' + s.id}"
+                       name="nombre"
+                       th:value="${s.nombre}"
+                       maxlength="100"
+                       required>
+
+                <label th:for="${'capacidad-' + s.id}">
+                    Capacidad
+                </label>
+
+                <input th:id="${'capacidad-' + s.id}"
+                       name="capacidad"
+                       type="number"
+                       min="1"
+                       max="10"
+                       th:value="${s.capacidad}"
+                       required>
+
+                <button class="btn full" type="submit">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+        
+<form th:action="@{/admin/agenda/salas/estado/{id}(id=${s.id})}"
+      method="post">
+
+    <button class="btn btn-outline full"
+            type="submit"
+            th:text="${s.activa ? 'Desactivar sala' : 'Activar sala'}">
+    </button>
+
+</form>
+</article>
+
+        <article class="card">
+
+            <span class="eyebrow">NUEVA SALA</span>
+            <h2>Agregar sala</h2>
+
+            <form th:action="@{/admin/agenda/salas/guardar}"
+                  method="post">
+
+                <label for="nuevaSala">Nombre de la sala</label>
+
+                <input id="nuevaSala"
+                       name="nombre"
+                       maxlength="100"
+                       required>
+
+                <label for="nuevaCapacidad">Capacidad</label>
+
+                <input id="nuevaCapacidad"
+                       name="capacidad"
+                       type="number"
+                       min="1"
+                       max="10"
+                       value="4"
+                       required>
+
+                <button class="btn full" type="submit">
+                    Crear sala
+                </button>
+
+            </form>
+
+        </article>
+
+    </section>
+
+    <h2 style="margin-top:40px;">Crear nuevo horario</h2>
+
+    <section class="card">
+
+        <form th:action="@{/admin/agenda/horarios/guardar}"
+              method="post">
+
+            <label for="salaId">Seleccionar sala</label>
+
+            <select id="salaId" name="salaId" required>
+
+                <option th:each="s : ${salas}"
+                        th:if="${s.activa}"
+                        th:value="${s.id}"
+                        th:text="${s.nombre + ' - Capacidad: ' + s.capacidad}">
+                </option>
+
+            </select>
+
+            <div class="grid">
+
+                <div>
+                    <label for="fecha">Fecha</label>
+                    <input id="fecha" name="fecha"
+                           type="date" required>
+                </div>
+
+                <div>
+                    <label for="inicio">Hora de inicio</label>
+                    <input id="inicio" name="inicio"
+                           type="time" required>
+                </div>
+
+                <div>
+                    <label for="fin">Hora de finalización</label>
+                    <input id="fin" name="fin"
+                           type="time" required>
+                </div>
+
+                <div>
+                    <label for="cupo">Cupo máximo</label>
+                    <input id="cupo" name="cupo"
+                           type="number" min="1" max="10"
+                           required>
+                </div>
+
+            </div>
+
+            <button class="btn full" type="submit">
+                Crear horario
+            </button>
+
+        </form>
+
+    </section>
+
+    <h2 style="margin-top:40px;">Horarios registrados</h2>
+
+    <div class="table-container"
+         style="max-height:650px;overflow:auto;">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Sala</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Cupo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="h : ${horarios}">
+
+                    <td th:text="${h.fecha}"></td>
+                    <td th:text="${h.sala.nombre}"></td>
+                    <td th:text="${h.horaInicio}"></td>
+                    <td th:text="${h.horaFin}"></td>
+                    <td th:text="${h.cupo}"></td>
+
+                    <td>
+
+                        <span class="state-inactive"
+                              th:if="${h.ocupados > 0}">
+                            Reservado
+                        </span>
+
+                        <span class="state-active"
+                              th:if="${h.ocupados == 0 and h.activo and h.sala.activa}">
+                            Disponible
+                        </span>
+
+                        <span class="state-inactive"
+                              th:if="${h.ocupados == 0 and (!h.activo or !h.sala.activa)}">
+                            Inactivo
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form th:if="${h.ocupados == 0}"
+                              th:action="@{/admin/agenda/horarios/estado/{id}(id=${h.id})}"
+                              method="post">
+
+                            <button class="btn btn-outline btn-small"
+                                    type="submit"
+                                    th:text="${h.activo ? 'Desactivar' : 'Activar'}">
+                            </button>
+
+                        </form>
+
+                        <span th:if="${h.ocupados > 0}"
+                              class="subtitle">
+                            Protegido
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<footer>RompEstrés 2026 | Administración de agenda</footer>
+
+</body>
+</html>
