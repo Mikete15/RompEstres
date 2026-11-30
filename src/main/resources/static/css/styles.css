@@ -212,3 +212,78 @@ footer {
     margin-top: 60px;
     font-size: 13px;
 }
+/* Panel administrativo */
+
+textarea {
+    width: 100%;
+    padding: 14px;
+    background: #111317;
+    border: 1px solid var(--borde);
+    color: white;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid var(--naranja);
+}
+
+.table-container {
+    margin-top: 30px;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    background: #22262e;
+    color: var(--naranja);
+    padding: 18px;
+    font-size: 14px;
+}
+
+.data-table td {
+    padding: 18px;
+    border-bottom: 1px solid var(--borde);
+    font-size: 14px;
+}
+
+.data-table tr:hover {
+    background: #20242b;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+.state-active {
+    color: #83dfaa;
+    background: #153c2d;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.state-inactive {
+    color: #ffb4b4;
+    background: #401e25;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
