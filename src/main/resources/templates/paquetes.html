@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Experiencias | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Panel principal</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">NUESTRAS EXPERIENCIAS</span>
+    <h1>Elige tu paquete</h1>
+
+    <p class="subtitle">
+        Encuentra la experiencia ideal para romper con la rutina.
+    </p>
+
+    <section class="grid">
+
+        <article class="card" th:each="paquete : ${paquetes}">
+
+            <span class="eyebrow">ROMPESTRÉS</span>
+
+            <h2 th:text="${paquete.nombre}"></h2>
+
+            <p th:text="${paquete.descripcion}"></p>
+
+            <h1 class="accent">
+                $<span th:text="${paquete.precio}"></span>
+                <small style="font-size:14px;">MXN</small>
+            </h1>
+
+            <hr style="border:0;border-top:1px solid #30343d;">
+
+            <p>
+                Duración:
+                <strong th:text="${paquete.duracionMinutos}"></strong>
+                minutos
+            </p>
+
+            <p>
+                Participantes:
+                hasta <strong th:text="${paquete.maxParticipantes}"></strong>
+            </p>
+
+            <p>
+                Objetos incluidos:
+                <strong th:text="${paquete.cantidadObjetos}"></strong>
+            </p>
+
+            <button class="btn full" disabled
+                    style="opacity:.6;cursor:not-allowed;">
+                Próximamente: Reservar
+            </button>
+
+        </article>
+
+    </section>
+
+    <div class="alert" th:if="${#lists.isEmpty(paquetes)}">
+        Actualmente no hay paquetes disponibles.
+    </div>
+
+</main>
+
+<footer>
+    RompEstrés 2026 | Catálogo de experiencias
+</footer>
+
+</body>
+</html>

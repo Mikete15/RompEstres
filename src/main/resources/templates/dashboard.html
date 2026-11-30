@@ -30,10 +30,21 @@
         Tu sesión se encuentra activa.
     </div>
 
-    <section class="grid">
+    <section th:if="${esAdmin}" style="margin-bottom:25px;">
+    <article class="card">
+        <span class="eyebrow">ADMINISTRACIÓN</span>
+        <h2>Panel administrativo</h2>
+        <p>Gestiona los servicios y operaciones de RompEstrés.</p>
+        <a class="btn" th:href="@{/admin/paquetes}">
+            Administrar paquetes
+        </a>
+    </article>
+</section>
+<section class="grid">
         <article class="card">
             <h2>Paquetes</h2>
             <p>Consulta las experiencias disponibles.</p>
+    <a class="btn" th:href="@{/paquetes}">Ver paquetes</a>
             <span class="status">Módulo en desarrollo</span>
         </article>
 

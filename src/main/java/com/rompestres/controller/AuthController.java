@@ -60,9 +60,10 @@ public class AuthController {
     }
 
     @GetMapping("/dashboard")
-    public String dashboard(Principal principal, Model model) {
+    public String dashboard(Principal principal, jakarta.servlet.http.HttpServletRequest request, Model model) {
 
         model.addAttribute("usuario", principal.getName());
+        model.addAttribute("esAdmin", request.isUserInRole("ADMINISTRADOR"));
 
         return "dashboard";
     }

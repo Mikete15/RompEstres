@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrar paquetes | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Panel principal</a>
+        <a th:href="@{/paquetes}">Ver catálogo</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline" type="submit">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</nav>
+
+<main class="container">
+
+    <span class="eyebrow">ADMINISTRACIÓN</span>
+    <h1>Gestión de paquetes</h1>
+
+    <p class="subtitle">
+        Administra las experiencias disponibles de RompEstrés.
+    </p>
+
+    <a class="btn" th:href="@{/admin/paquetes/nuevo}">
+        + Nuevo paquete
+    </a>
+
+    <div class="alert success" th:if="${param.guardado}">
+        Paquete guardado correctamente.
+    </div>
+
+    <div class="alert success" th:if="${param.actualizado}">
+        Estado actualizado correctamente.
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Paquete</th>
+                    <th>Precio</th>
+                    <th>Duración</th>
+                    <th>Participantes</th>
+                    <th>Objetos</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="p : ${paquetes}">
+                    <td th:text="${p.nombre}"></td>
+
+                    <td>
+                        $<span th:text="${p.precio}"></span> MXN
+                    </td>
+
+                    <td th:text="${p.duracionMinutos + ' min'}"></td>
+                    <td th:text="${p.maxParticipantes}"></td>
+                    <td th:text="${p.cantidadObjetos}"></td>
+
+                    <td>
+                        <span th:class="${p.activo ? 'state-active' : 'state-inactive'}"
+                              th:text="${p.activo ? 'Activo' : 'Inactivo'}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="table-actions">
+                            <a class="btn btn-small"
+                               th:href="@{/admin/paquetes/editar/{id}(id=${p.id})}">
+                                Editar
+                            </a>
+
+                            <form th:action="@{/admin/paquetes/estado/{id}(id=${p.id})}"
+                                  method="post">
+                                <button class="btn btn-outline btn-small"
+                                        type="submit"
+                                        th:text="${p.activo ? 'Desactivar' : 'Activar'}">
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>RompEstrés 2026 | Administración de paquetes</footer>
+
+</body>
+</html>

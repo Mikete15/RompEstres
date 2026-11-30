@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Configurar paquete | RompEstrés</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav>
+    <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
+    <a th:href="@{/admin/paquetes}">Volver a paquetes</a>
+</nav>
+
+<main class="form-card" style="max-width:650px;width:92%;">
+
+    <span class="eyebrow">ADMINISTRACIÓN</span>
+
+    <h1 th:text="${paquete.id == null ? 'Nuevo paquete' : 'Editar paquete'}">
+    </h1>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/admin/paquetes/guardar}" method="post">
+
+        <input th:if="${paquete.id != null}"
+               type="hidden"
+               name="id"
+               th:value="${paquete.id}">
+
+        <label for="nombre">Nombre del paquete</label>
+        <input id="nombre" name="nombre"
+               type="text"
+               maxlength="100"
+               th:value="${paquete.nombre}"
+               required>
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion"
+                  name="descripcion"
+                  maxlength="500"
+                  rows="4"
+                  th:text="${paquete.descripcion}"
+                  required></textarea>
+
+        <label for="precio">Precio en MXN</label>
+        <input id="precio" name="precio"
+               type="number"
+               min="0.01"
+               max="99999999.99"
+               step="0.01"
+               th:value="${paquete.precio}"
+               required>
+
+        <label for="duracionMinutos">Duración en minutos</label>
+        <input id="duracionMinutos"
+               name="duracionMinutos"
+               type="number"
+               min="10"
+               max="180"
+               th:value="${paquete.duracionMinutos == 0 ? 20 : paquete.duracionMinutos}"
+               required>
+
+        <label for="maxParticipantes">Participantes máximos</label>
+        <input id="maxParticipantes"
+               name="maxParticipantes"
+               type="number"
+               min="1"
+               max="10"
+               th:value="${paquete.maxParticipantes == 0 ? 1 : paquete.maxParticipantes}"
+               required>
+
+        <label for="cantidadObjetos">Cantidad de objetos</label>
+        <input id="cantidadObjetos"
+               name="cantidadObjetos"
+               type="number"
+               min="1"
+               th:value="${paquete.cantidadObjetos == 0 ? 10 : paquete.cantidadObjetos}"
+               required>
+
+        <button class="btn full" type="submit">
+            Guardar paquete
+        </button>
+
+        <a class="btn btn-outline full"
+           th:href="@{/admin/paquetes}">
+            Cancelar
+        </a>
+
+    </form>
+
+</main>
+
+<footer>RompEstrés 2026 | Configuración de experiencias</footer>
+
+</body>
+</html>
