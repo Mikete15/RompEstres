@@ -1,6 +1,10 @@
-# Arquitectura de RompEstres
+# Arquitectura de RompEstrés
 
-## Prototipo Beta - Fase III
+## Arquitectura de la aplicación
+
+RompEstrés utiliza una arquitectura por capas que
+separa la presentación, seguridad, lógica de negocio
+y acceso a datos.
 
 ```mermaid
 flowchart TD
@@ -11,57 +15,86 @@ flowchart TD
         C --> D[Spring Security]
         D --> E[Controladores Spring MVC]
         E --> F[Servicios y logica de negocio]
-        E --> G[Thymeleaf - HTML - CSS]
+        E --> G[Thymeleaf HTML CSS]
         G --> C
         F --> H[Spring Data JPA - Hibernate]
         H --> I[(Base de datos H2)]
     end
 
-    H -. Implementacion futura .-> J[(MySQL)]
-
-    subgraph CI[Gestion e integracion continua]
-        K[GitHub] <--> L[Zube - Kanban]
-        K -->|Webhook HTTPS| M[ngrok]
-        M --> N[Drone Server]
-        N --> O[Drone Runner - Docker - WSL 2]
-        O --> P[Maven - JUnit]
-        P -->|Resultados| N
-        N -->|Estado de compilacion| K
-    end
-
-    K -. Codigo fuente .-> APP
+    H -. Migracion futura .-> J[(MySQL)]
 ```
 
-## Funcionalidades implementadas
+## Descripción de las capas
 
-- Registro e inicio de sesion.
-- Autenticacion y permisos.
-- Catalogo y administracion de paquetes.
-- Administracion de salas y horarios.
-- Consulta de disponibilidad.
-- Reservaciones y generacion de folios.
-- Cancelaciones y reprogramaciones.
-- Integracion de GitHub con Zube.
-- Integracion continua con Drone CI.
-- Siete pruebas automatizadas exitosas.
+| Capa | Responsabilidad |
+|---|---|
+| Presentación | Interfaces HTML, CSS y Thymeleaf |
+| Seguridad | Autenticación, autorización y BCrypt |
+| Controladores | Procesamiento de solicitudes HTTP |
+| Servicios | Reglas y validaciones de negocio |
+| Repositorios | Acceso a datos mediante Spring Data JPA |
+| Modelos | Representación de entidades del sistema |
+| Base de datos | Almacenamiento mediante H2 |
 
-## Funcionalidades pendientes
+## Entidades principales
 
-- Recuperacion de contrasena.
-- Inventario de materiales.
-- Control de sesiones.
-- Registro de asistencia.
-- Verificacion de equipos de proteccion.
-- Cobros y reportes.
-- Bitacora de actividad.
-- Persistencia definitiva con MySQL.
+- Usuario.
+- Rol.
+- Paquete.
+- Sala.
+- Horario.
+- Reservacion.
+- EstadoReservacion.
 
-## Consideraciones tecnicas
+## Integración continua y gestión del proyecto
 
-La version actual utiliza H2 en memoria.
-Drone CI se encuentra alojado localmente mediante Docker
-Desktop y WSL 2, con una conexion HTTPS proporcionada
-por ngrok.
+```mermaid
+flowchart TD
+    A[Desarrollador] --> B[GitHub]
+    B <--> C[GitHub Issues]
+    C <--> D[GitHub Projects]
+    B --> E[Pull Requests]
+    E --> F[GitHub Actions]
+    F --> G[Java 21 y Maven]
+    G --> H[Pruebas JUnit]
+    H --> I{Validaciones exitosas}
+    I -->|Si| J[Generacion del JAR]
+    I -->|No| K[Correccion de errores]
+    K --> B
+    J --> L[Artefactos de compilacion]
+    L --> M[GitHub Releases]
+    M --> N[Implementacion local]
+```
 
-La primera compilacion automatizada reporto siete
-pruebas exitosas, cero fallos y cero errores.
+## Evolución de las herramientas
+
+Durante la Fase III se utilizaron Zube para la gestión
+de actividades y Drone CI para la integración continua.
+
+En la Fase IV se incorporaron GitHub Projects y
+GitHub Actions como herramientas principales de
+gestión e integración continua.
+
+Esta transición permite centralizar el seguimiento
+de requerimientos, código fuente, validaciones y
+distribución de versiones en GitHub.
+
+## Seguridad
+
+Spring Security controla el acceso a las rutas
+de acuerdo con los roles del sistema.
+
+Las contraseñas se protegen mediante BCrypt.
+
+La cuenta administrativa inicial se configura con
+variables de entorno.
+
+## Implementación
+
+La aplicación utiliza un servidor web integrado
+en Spring Boot y se distribuye como JAR ejecutable.
+
+El despliegue seleccionado corresponde a un
+ambiente local con Java 21 y base de datos H2.
+
+[Regresar al inicio](../README.md)
