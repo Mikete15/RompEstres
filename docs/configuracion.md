@@ -1,18 +1,16 @@
 # Configuración del sistema
 
-## Archivo de configuración
+## Archivos de configuración
 
-La configuración principal se encuentra en:
+- src/main/resources/application.properties
+- src/main/resources/application-local.properties
 
-src/main/resources/application.properties
+## Parámetros generales
 
-## Parámetros de configuración
-
-| Propiedad | Valor actual |
+| Propiedad | Valor |
 |---|---|
 | spring.application.name | RompEstres |
 | server.port | 8080 |
-| spring.datasource.url | jdbc:h2:mem:rompestres |
 | spring.datasource.driver-class-name | org.h2.Driver |
 | spring.datasource.username | sa |
 | spring.jpa.hibernate.ddl-auto | update |
@@ -22,6 +20,13 @@ src/main/resources/application.properties
 | spring.thymeleaf.cache | false |
 | spring.thymeleaf.encoding | UTF-8 |
 
+## Perfiles de ejecución
+
+| Perfil | Base de datos | Propósito |
+|---|---|---|
+| Predeterminado | jdbc:h2:mem:rompestres | Desarrollo y pruebas |
+| local | jdbc:h2:file:./data/rompestres | Implementación persistente |
+
 ## Configuración del administrador
 
 | Variable de entorno | Descripción |
@@ -29,56 +34,64 @@ src/main/resources/application.properties
 | ROMPESTRES_ADMIN_EMAIL | Correo del administrador inicial |
 | ROMPESTRES_ADMIN_PASSWORD | Contraseña del administrador inicial |
 
-La contraseña se almacena utilizando BCrypt.
+Las contraseñas se almacenan mediante BCrypt.
+Las credenciales no deben publicarse en GitHub.
 
-Las credenciales no deben incluirse en el código fuente,
-en los commits ni en la documentación pública.
+## Ejecución persistente
+
+```powershell
+java -jar target\RompEstres-0.0.1-SNAPSHOT.jar --spring.profiles.active=local
+```
+
+El perfil local limita el acceso al servidor a la
+dirección 127.0.0.1.
+
+La aplicación se encuentra disponible en:
+
+http://localhost:8080
+
+## Almacenamiento de datos
+
+La base de datos se almacena en:
+
+data/rompestres.mv.db
+
+Este archivo conserva las cuentas, paquetes, salas,
+horarios y reservaciones después de reiniciar el sistema.
+
+La carpeta data y los archivos de H2 se excluyen del
+control de versiones mediante .gitignore.
+
+## Respaldo
+
+Detener la aplicación antes de realizar una copia
+de la carpeta data.
+
+Conservar los respaldos en una ubicación segura.
 
 ## Configuración del puerto
 
-El puerto predeterminado es 8080.
-
-Para utilizar otro puerto durante una ejecución,
-se puede definir una variable de entorno:
+Para cambiar el puerto durante la ejecución:
 
 ```powershell
 $env:SERVER_PORT = "8081"
 ```
 
-En ese caso, la aplicación estará disponible en:
+## Seguridad
 
-http://localhost:8081
+Spring Security controla los permisos de acceso.
 
-## Configuración de la base de datos
+Las rutas administrativas están restringidas a los
+usuarios autorizados.
 
-H2 funciona de manera integrada en la aplicación.
-
-La configuración actual utiliza almacenamiento en memoria,
-por lo que los datos se reinician al detener el servidor.
-
-El almacenamiento persistente local se contempla como
-una mejora para la entrega final.
-
-## Seguridad y permisos
-
-Spring Security controla el acceso a las rutas del sistema.
-
-| Ruta | Acceso |
-|---|---|
-| / | Público |
-| /login | Público |
-| /registro | Público |
-| /dashboard | Usuarios autenticados |
-| /cliente/** | Cliente |
-| /personal/** | Personal o administrador |
-| /admin/** | Administrador |
+Los clientes que intenten acceder a estas rutas
+reciben una pantalla personalizada de acceso denegado
+con código HTTP 403.
 
 ## Integración continua
 
-El archivo .github/workflows/ci.yml define la compilación,
-las pruebas automatizadas y la generación de artefactos.
-
-El workflow utiliza Java 21, Maven y un entorno Ubuntu
-proporcionado por GitHub Actions.
+GitHub Actions utiliza el perfil predeterminado
+para ejecutar las pruebas sin afectar los datos
+persistentes de una instalación local.
 
 [Regresar al inicio](../README.md)

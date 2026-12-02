@@ -112,7 +112,7 @@ del administrador y ejecutar el JAR desde su carpeta:
 
 ```powershell
 $jar = Get-ChildItem -Filter *.jar | Select-Object -First 1
-java -jar $jar.FullName
+java -jar $jar.FullName --spring.profiles.active=local
 ```
 
 Abrir http://localhost:8080 desde el navegador.

@@ -55,6 +55,7 @@ flowchart TD
 6. [Manual de administrador](docs/manual-administrador.md)
 7. [Guía de contribución](CONTRIBUTING.md)
 8. [Roadmap](ROADMAP.md)
+9. [Resultados de pruebas](docs/resultados-pruebas.md)
 
 ## Funcionalidades implementadas
 
