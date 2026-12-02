@@ -40,7 +40,7 @@ Las credenciales no deben publicarse en GitHub.
 ## Ejecución persistente
 
 ```powershell
-java -jar target\RompEstres-0.0.1-SNAPSHOT.jar --spring.profiles.active=local
+java -jar target\RompEstres-1.0.0.jar --spring.profiles.active=local
 ```
 
 El perfil local limita el acceso al servidor a la
