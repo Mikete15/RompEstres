@@ -33,9 +33,7 @@ El puerto predeterminado de la aplicación es 8080.
 El prototipo utiliza H2 como motor de base de datos.
 La configuración se encuentra en application.properties.
 
-La configuración inicial utiliza almacenamiento en memoria.
-Los datos almacenados en memoria se eliminan al detener
-la aplicación.
+El perfil predeterminado utiliza almacenamiento en memoria para las pruebas. El perfil local utiliza almacenamiento persistente en archivos H2 y conserva los datos después de reiniciar la aplicación.
 
 ## Dependencias
 
