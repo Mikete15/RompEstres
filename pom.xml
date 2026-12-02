@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.rompestres</groupId>
     <artifactId>RompEstres</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>RompEstres</name>
     <description>RompEstres</description>
     <url/>

@@ -9,7 +9,6 @@
 <body>
 <nav>
     <a class="logo" th:href="@{/dashboard}">ROMPESTRÉS</a>
-
     <form th:action="@{/logout}" method="post">
         <button class="btn btn-outline" type="submit">
             Cerrar sesión
@@ -31,44 +30,51 @@
     </div>
 
     <section th:if="${esAdmin}" style="margin-bottom:25px;">
-    <article class="card">
-        <span class="eyebrow">ADMINISTRACIÓN</span>
-        <h2>Panel administrativo</h2>
-        <p>Gestiona los servicios y operaciones de RompEstrés.</p>
-        <a class="btn" th:href="@{/admin/paquetes}">
-            Administrar paquetes
-        </a>
-<a class="btn" th:href="@{/admin/agenda}">
-    Administrar salas y horarios
-</a>
+        <article class="card">
+            <span class="eyebrow">ADMINISTRACIÓN</span>
+            <h2>Panel administrativo</h2>
+            <p>Gestiona los servicios y operaciones de RompEstrés.</p>
+            <a class="btn" th:href="@{/admin/paquetes}">
+                Administrar paquetes
+            </a>
+            <a class="btn" th:href="@{/admin/agenda}">
+                Administrar salas y horarios
+            </a>
+        </article>
+    </section>
 
-    </article>
-</section>
-<section class="grid">
+    <section class="grid">
         <article class="card">
             <h2>Paquetes</h2>
             <p>Consulta las experiencias disponibles.</p>
-    <a class="btn" th:href="@{/paquetes}">Ver paquetes</a>
-            <span class="status">Módulo en desarrollo</span>
+            <a class="btn" th:href="@{/paquetes}">
+                Ver paquetes
+            </a>
         </article>
 
-        <article class="card">
+        <article class="card" th:if="${esCliente}">
             <h2>Reservaciones</h2>
-            <p>Consulta y administra tus sesiones.</p>
-        <a class="btn" th:if="${esCliente}" th:href="@{/cliente/reservaciones}">Mis reservaciones</a>
-            <span class="status">Módulo en desarrollo</span>
+            <p>Consulta y administra tus reservaciones.</p>
+            <a class="btn" th:href="@{/cliente/reservaciones}">
+                Mis reservaciones
+            </a>
         </article>
 
-        <article class="card">
+        <article class="card" th:if="${esCliente}">
             <h2>Horarios</h2>
-            <p>Consulta la disponibilidad de las salas.</p>
-            <span class="status">Módulo en desarrollo</span>
+            <p>Selecciona un paquete para consultar la disponibilidad de las salas.</p>
+            <a class="btn" th:href="@{/paquetes}">
+                Consultar disponibilidad
+            </a>
         </article>
 
         <article class="card">
             <h2>Mi cuenta</h2>
-            <p>Información y configuración de tu perfil.</p>
-            <span class="status">Módulo en desarrollo</span>
+            <p>Correo electrónico:</p>
+            <p th:text="${usuario}" style="overflow-wrap:anywhere;"></p>
+            <span class="status">
+                Edición del perfil prevista para una versión futura.
+            </span>
         </article>
     </section>
 </main>
